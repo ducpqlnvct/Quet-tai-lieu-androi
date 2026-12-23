@@ -24,8 +24,10 @@ class FlowTest {
     private val ins = InstrumentationRegistry.getInstrumentation()
     private val out by lazy { File(ins.targetContext.getExternalFilesDir(null), "shots").apply { mkdirs() } }
 
+    private fun pump(ms: Long) { val e = System.currentTimeMillis() + ms; while (System.currentTimeMillis() < e) { ui.waitForIdle(); Thread.sleep(50) } }
+
     private fun shot(n: String) {
-        ui.waitForIdle(); Thread.sleep(3000)
+        pump(3000)
         ins.uiAutomation.takeScreenshot()?.let { b -> FileOutputStream(File(out, "$n.png")).use { b.compress(Bitmap.CompressFormat.PNG, 90, it) } }
     }
 
@@ -85,12 +87,20 @@ class FlowTest {
         File(out, "ocr.txt").writeText(text)
         assertTrue("OCR: $text", text.contains("dung", true))
         // chụp bằng máy ảnh ảo
-        ui.runOnUiThread { vm.go(Screen.Camera(doc)) }
-        Thread.sleep(8000); shot("9_may_anh")
         val n = vm.doc(doc)!!.pages.size
-        ui.onNodeWithContentDescription("Chụp").performClick()
-        ui.waitUntil(40000) { vm.doc(doc)!!.pages.size > n }
+        ui.runOnUiThread { vm.go(Screen.Camera(doc)) }
+        ui.waitUntil(60000) { ui.onAllNodesWithText("Đang mở máy ảnh…").fetchSemanticsNodes().isEmpty() }
+        for (i in 1..4) shot("9_may_anh_$i")
+        // có thể đã tự chụp nếu máy ảnh ảo thấy giấy; nếu chưa thì bấm chụp
+        File(out, "tu_chup.txt").writeText("so trang truoc $n, sau ${vm.doc(doc)!!.pages.size}")
+        if (vm.doc(doc)!!.pages.size == n) ui.onNodeWithContentDescription("Chụp").performClick()
+        ui.waitUntil(60000) { vm.doc(doc)!!.pages.size > n }
         ui.waitUntil(60000) { vm.doc(doc)!!.pages.all { it.ver > 0 } }
+        val last = vm.doc(doc)!!.pages.last()
+        vm.store.orig(doc, last.id).copyTo(File(out, "chup_goc.jpg"), true)
+        File(out, "goc_giay.txt").writeText("thay=${last.found} net=${last.sharp} goc=${last.corners}")
+        assertFalse(last.error)
+        ui.runOnUiThread { vm.replace(Screen.PageView(doc, last.id)) }
         shot("10_sau_chup")
     }
 }

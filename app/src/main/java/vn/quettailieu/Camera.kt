@@ -87,7 +87,7 @@ private fun CameraBody(vm: Vm, doc: String) {
     val pages = vm.doc(doc)?.pages.orEmpty()
 
     fun shoot() {
-        if (shooting) return
+        if (shooting || camera == null) return
         shooting = true
         val at = quad
         scope.launch {
@@ -167,6 +167,7 @@ private fun CameraBody(vm: Vm, doc: String) {
                 Text(
                     when {
                         failed -> "Không mở được máy ảnh"
+                        camera == null -> "Đang mở máy ảnh…"
                         shooting -> "Đang lấy nét và chụp, giữ yên máy…"
                         quad == null -> "Đưa cả 4 góc giấy vào khung"
                         auto && hold > 0f -> "Giữ yên…"
@@ -183,9 +184,9 @@ private fun CameraBody(vm: Vm, doc: String) {
                     Badge(Modifier.align(Alignment.TopEnd)) { Text("${pages.size}") }
                 }
             }
-            Box(Modifier.size(76.dp).semantics { contentDescription = "Chụp" }.clip(CircleShape).clickable(enabled = !shooting) { shoot() }, Alignment.Center) {
+            Box(Modifier.size(76.dp).semantics { contentDescription = "Chụp" }.clip(CircleShape).clickable(enabled = !shooting && camera != null) { shoot() }, Alignment.Center) {
                 CircularProgressIndicator({ if (shooting) 1f else hold }, Modifier.fillMaxSize(), Color(0xFF3DDC84), 4.dp, Color.White.copy(alpha = .35f))
-                Box(Modifier.size(60.dp).background(if (shooting) Color.Gray else Color.White, CircleShape))
+                Box(Modifier.size(60.dp).background(if (shooting) Color.Gray else if (camera == null) Color.DarkGray else Color.White, CircleShape))
             }
             Button({ leaveCamera(vm, doc) }, enabled = pages.isNotEmpty() && !shooting, contentPadding = PaddingValues(12.dp, 0.dp), modifier = Modifier.widthIn(min = 64.dp)) { Text("Xong") }
         }
