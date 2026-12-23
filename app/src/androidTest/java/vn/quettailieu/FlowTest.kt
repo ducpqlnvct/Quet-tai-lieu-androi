@@ -25,7 +25,7 @@ class FlowTest {
     private val out by lazy { File(ins.targetContext.getExternalFilesDir(null), "shots").apply { mkdirs() } }
 
     private fun shot(n: String) {
-        ui.waitForIdle(); Thread.sleep(900)
+        ui.waitForIdle(); Thread.sleep(3000)
         ins.uiAutomation.takeScreenshot()?.let { b -> FileOutputStream(File(out, "$n.png")).use { b.compress(Bitmap.CompressFormat.PNG, 90, it) } }
     }
 
@@ -86,7 +86,7 @@ class FlowTest {
         assertTrue("OCR: $text", text.contains("dung", true))
         // chụp bằng máy ảnh ảo
         ui.runOnUiThread { vm.go(Screen.Camera(doc)) }
-        Thread.sleep(6000); shot("9_may_anh")
+        Thread.sleep(8000); shot("9_may_anh")
         val n = vm.doc(doc)!!.pages.size
         ui.onNodeWithContentDescription("Chụp").performClick()
         ui.waitUntil(40000) { vm.doc(doc)!!.pages.size > n }

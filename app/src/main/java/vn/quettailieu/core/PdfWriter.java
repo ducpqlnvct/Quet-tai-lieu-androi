@@ -81,7 +81,8 @@ public final class PdfWriter implements Closeable {
                 if (d.text.isEmpty() || d.w <= 0 || d.h <= 0) continue;
                 String t = d.text + " ";
                 double fs = Math.max(1, d.h * ky), c = Math.cos(d.angle), n = Math.sin(-d.angle);
-                double tz = 100.0 * d.w * kx / (d.text.length() * 0.5 * fs);
+                double ww = Math.max(d.w * 0.7, d.w - d.h * 0.18); // chừa khe giữa các từ để phần mềm đọc PDF nhận ra dấu cách
+                double tz = 100.0 * ww * kx / (d.text.length() * 0.5 * fs);
                 s.append("/F ").append(f(fs)).append(" Tf ").append(f(tz)).append(" Tz ")
                  .append(f(c)).append(' ').append(f(n)).append(' ').append(f(-n)).append(' ').append(f(c)).append(' ')
                  .append(f(d.x * kx)).append(' ').append(f(ph - d.y * ky)).append(" Tm <").append(hex(t)).append("> Tj\n");

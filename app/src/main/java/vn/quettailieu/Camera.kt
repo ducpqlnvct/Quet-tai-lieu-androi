@@ -95,13 +95,13 @@ private fun CameraBody(vm: Vm, doc: String) {
                 camera?.let { focus(it, at) }
                 val id = vm.newId()
                 val f = vm.store.orig(doc, id)
-                val done = suspendCancellableCoroutine { c ->
+                val done = withTimeoutOrNull(15000) { suspendCancellableCoroutine { c ->
                     capture.takePicture(ImageCapture.OutputFileOptions.Builder(f).build(), ContextCompat.getMainExecutor(ctx),
                         object : ImageCapture.OnImageSavedCallback {
                             override fun onImageSaved(r: ImageCapture.OutputFileResults) { if (c.isActive) c.resume(true) }
                             override fun onError(e: ImageCaptureException) { Log.e("QTL", "capture", e); if (c.isActive) c.resume(false) }
                         })
-                }
+                } } ?: false
                 if (done) vm.addShot(doc, id) else vm.message = "Chụp không thành công, hãy thử lại"
             } finally { shooting = false; hold = 0f }
         }

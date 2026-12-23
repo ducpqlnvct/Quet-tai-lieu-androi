@@ -57,7 +57,7 @@ fun Frame(vm: Vm, content: @Composable () -> Unit) {
         }
         val host = remember { SnackbarHostState() }
         LaunchedEffect(vm.message) { vm.message?.let { host.showSnackbar(it); vm.message = null } }
-        SnackbarHost(host, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 72.dp))
+        SnackbarHost(host, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = if (vm.stack.last() is Screen.Camera) 132.dp else 72.dp))
     }
 }
 
