@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Quét Tài Liệu</string>
+    <color name="nen">#1D4B7A</color>
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FFF6F7F9</item>
+    </style>
+</resources>
