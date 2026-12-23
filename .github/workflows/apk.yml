@@ -40,7 +40,7 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back virtualscene -camera-front emulated
           disable-animations: true
           pre-emulator-launch-script: |
-            ls $ANDROID_HOME/emulator/resources > ket-qua/phong-ao.txt; cat $ANDROID_HOME/emulator/resources/*.posters >> ket-qua/phong-ao.txt; cp .github/to-giay.png $ANDROID_HOME/emulator/resources/poster.png
+            ls $ANDROID_HOME/emulator/resources > ket-qua/phong-ao.txt; cat $ANDROID_HOME/emulator/resources/*.posters >> ket-qua/phong-ao.txt; cp .github/to-giay.png $ANDROID_HOME/emulator/resources/poster.png; cp .github/phong.posters $ANDROID_HOME/emulator/resources/Toren1BD.posters
           script: bash .github/thu.sh
       - name: Luu ket qua
         if: always()
