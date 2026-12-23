@@ -1,0 +1,61 @@
+12-23 06:36:29.957  3313  3313 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 06:36:29.979  3313  3313 I AndroidRuntime: Using default boot image
+12-23 06:36:29.979  3313  3313 I AndroidRuntime: Leaving lock profiling enabled
+12-23 06:36:30.322  3313  3313 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-23 06:38:02.848  3386  3386 D CameraX : QuirkSettings from app metadata: null
+12-23 06:38:02.848  3386  3386 D CameraX : QuirkSettings by default: QuirkSettings{enabledWhenDeviceHasQuirk=true, forceEnabledQuirks=[], forceDisabledQuirks=[]}
+12-23 06:38:03.137  3386  5681 I Camera2CameraInfo: Device Level: INFO_SUPPORTED_HARDWARE_LEVEL_FULL
+12-23 06:38:03.245  3386  5681 I Camera2CameraInfo: Device Level: INFO_SUPPORTED_HARDWARE_LEVEL_LIMITED
+12-23 06:38:03.327  3386  3386 D ImageCapture: createPipeline(cameraId: 10, streamSpec: StreamSpec{resolution=1280x960, dynamicRange=DynamicRange@c35a7e5{encoding=SDR, bitDepth=8}, expectedFrameRateRange=[0, 0], implementationOptions=androidx.camera.camera2.impl.Camera2ImplConfig@c119a5e, zslDisabled=false})
+12-23 06:38:03.346  3386  5693 D Camera2CameraImpl: {Camera@eda3668[id=10]} Use case androidx.camera.core.ImageCapture-d17d1d36-86f9-4a3a-ac73-c5d2dc177dd0175010736 ACTIVE
+12-23 06:38:03.350  3386  5681 D Camera2CameraImpl: {Camera@eda3668[id=10]} Use case androidx.camera.core.Preview-8bbf932e-e6c4-489d-aa5d-e07075ab7501141417203 ACTIVE
+12-23 06:38:03.351  3386  5693 D Camera2CameraImpl: {Camera@eda3668[id=10]} Use case androidx.camera.core.ImageCapture-d17d1d36-86f9-4a3a-ac73-c5d2dc177dd0175010736 ACTIVE
+12-23 06:38:03.353  3386  5693 D Camera2CameraImpl: {Camera@eda3668[id=10]} Use case androidx.camera.core.ImageAnalysis-e657e1cd-514a-4493-bf85-bff6d779d58840309289 ACTIVE
+12-23 06:38:03.354  3386  3386 D ImageCapture: onCameraControlReady
+12-23 06:38:03.354  3386  3386 D Camera2CameraControlImp: setFlashMode: mFlashMode = 2
+12-23 06:38:03.362  3386  5681 D Camera2CameraImpl: {Camera@eda3668[id=10]} Use cases [androidx.camera.core.Preview-8bbf932e-e6c4-489d-aa5d-e07075ab7501141417203, androidx.camera.core.ImageCapture-d17d1d36-86f9-4a3a-ac73-c5d2dc177dd0175010736, androidx.camera.core.ImageAnalysis-e657e1cd-514a-4493-bf85-bff6d779d58840309289] now ATTACHED
+12-23 06:38:03.364  3386  5681 D Camera2CameraControlImp: setActive: isActive = true
+12-23 06:38:03.365  3386  5681 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-d17d1d36-86f9-4a3a-ac73-c5d2dc177dd0175010736, androidx.camera.core.Preview-8bbf932e-e6c4-489d-aa5d-e07075ab7501141417203, androidx.camera.core.ImageAnalysis-e657e1cd-514a-4493-bf85-bff6d779d58840309289] for camera: 10
+12-23 06:38:03.378  3386  5681 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-d17d1d36-86f9-4a3a-ac73-c5d2dc177dd0175010736, androidx.camera.core.Preview-8bbf932e-e6c4-489d-aa5d-e07075ab7501141417203, androidx.camera.core.ImageAnalysis-e657e1cd-514a-4493-bf85-bff6d779d58840309289] for camera: 10
+12-23 06:38:03.424  3386  5681 D Camera2CameraImpl: {Camera@eda3668[id=10]} Resetting Capture Session
+12-23 06:38:03.424  3386  5681 D Camera2CameraImpl: {Camera@eda3668[id=10]} Skipping Capture Session state check due to current camera state: INITIALIZED and previous session status: false
+12-23 06:38:03.425  3386  5681 D Camera2CameraImpl: {Camera@eda3668[id=10]} Releasing session in state INITIALIZED
+12-23 06:38:03.425  3386  5681 D Camera2CameraImpl: {Camera@eda3668[id=10]} Attempting to force open the camera.
+12-23 06:38:03.428  3386  5681 D Camera2CameraImpl: {Camera@eda3668[id=10]} Opening camera.
+12-23 06:38:03.428  3386  5681 D Camera2CameraImpl: {Camera@eda3668[id=10]} Transitioning camera internal state: INITIALIZED --> OPENING
+12-23 06:38:03.430  3386  5681 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-d17d1d36-86f9-4a3a-ac73-c5d2dc177dd0175010736, androidx.camera.core.Preview-8bbf932e-e6c4-489d-aa5d-e07075ab7501141417203, androidx.camera.core.ImageAnalysis-e657e1cd-514a-4493-bf85-bff6d779d58840309289] for camera: 10
+12-23 06:38:03.557   453   504 D cameraserver: FGS Logger Transaction failed
+12-23 06:38:03.557   453   504 D cameraserver: -129
+12-23 06:38:03.558  3386  5681 D Camera2CameraImpl: {Camera@eda3668[id=10]} Use case androidx.camera.core.Preview-8bbf932e-e6c4-489d-aa5d-e07075ab7501141417203 ACTIVE
+12-23 06:38:03.559  3386  5681 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-d17d1d36-86f9-4a3a-ac73-c5d2dc177dd0175010736, androidx.camera.core.Preview-8bbf932e-e6c4-489d-aa5d-e07075ab7501141417203, androidx.camera.core.ImageAnalysis-e657e1cd-514a-4493-bf85-bff6d779d58840309289] for camera: 10
+12-23 06:38:03.561  3386  5681 D Camera2CameraImpl: {Camera@eda3668[id=10]} Use case androidx.camera.core.ImageCapture-d17d1d36-86f9-4a3a-ac73-c5d2dc177dd0175010736 ACTIVE
+12-23 06:38:03.562  3386  5681 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-d17d1d36-86f9-4a3a-ac73-c5d2dc177dd0175010736, androidx.camera.core.Preview-8bbf932e-e6c4-489d-aa5d-e07075ab7501141417203, androidx.camera.core.ImageAnalysis-e657e1cd-514a-4493-bf85-bff6d779d58840309289] for camera: 10
+12-23 06:38:03.566  3386  5681 D Camera2CameraImpl: {Camera@eda3668[id=10]} Use case androidx.camera.core.ImageAnalysis-e657e1cd-514a-4493-bf85-bff6d779d58840309289 ACTIVE
+12-23 06:38:03.569  3386  5681 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-d17d1d36-86f9-4a3a-ac73-c5d2dc177dd0175010736, androidx.camera.core.Preview-8bbf932e-e6c4-489d-aa5d-e07075ab7501141417203, androidx.camera.core.ImageAnalysis-e657e1cd-514a-4493-bf85-bff6d779d58840309289] for camera: 10
+12-23 06:38:03.578  3386  5681 D Camera2CameraImpl: {Camera@eda3668[id=10]} CameraDevice.onOpened()
+12-23 06:38:03.578  3386  5681 D Camera2CameraImpl: {Camera@eda3668[id=10]} Transitioning camera internal state: OPENING --> OPENED
+12-23 06:38:03.582  3386  5681 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-d17d1d36-86f9-4a3a-ac73-c5d2dc177dd0175010736, androidx.camera.core.Preview-8bbf932e-e6c4-489d-aa5d-e07075ab7501141417203, androidx.camera.core.ImageAnalysis-e657e1cd-514a-4493-bf85-bff6d779d58840309289] for camera: 10
+12-23 06:38:03.592  3386  5681 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-d17d1d36-86f9-4a3a-ac73-c5d2dc177dd0175010736, androidx.camera.core.Preview-8bbf932e-e6c4-489d-aa5d-e07075ab7501141417203, androidx.camera.core.ImageAnalysis-e657e1cd-514a-4493-bf85-bff6d779d58840309289] for camera: 10
+12-23 06:38:03.611   453   504 W cameraserver: createSurfaceFromGbp: Camera 10 with consumer usage flag: 256: Forcing asynchronous mode forstream
+12-23 06:38:03.611   453   504 W cameraserver: createSurfaceFromGbp: Camera 10: Overriding format 0x1 to IMPLEMENTATION_DEFINED
+12-23 06:38:22.549  3386  3386 D ImageCapture: takePictureInternal
+12-23 06:38:22.572  3386  5681 D Camera2CameraImpl: {Camera@eda3668[id=10]} Issue capture request
+12-23 06:38:23.328  3386  5693 D Camera2CameraImpl: {Camera@eda3668[id=10]} Issue capture request
+12-23 06:38:23.884  3386  5681 D Camera2CameraImpl: {Camera@eda3668[id=10]} Issue capture request
+12-23 06:38:27.051  3386  3386 D ImageCapture: clearPipeline
+12-23 06:38:27.057  3386  5681 D Camera2CameraImpl: {Camera@eda3668[id=10]} Use cases [androidx.camera.core.Preview-8bbf932e-e6c4-489d-aa5d-e07075ab7501141417203, androidx.camera.core.ImageCapture-d17d1d36-86f9-4a3a-ac73-c5d2dc177dd0175010736, androidx.camera.core.ImageAnalysis-e657e1cd-514a-4493-bf85-bff6d779d58840309289] now DETACHED for camera
+12-23 06:38:27.095  3386  5681 D Camera2CameraImpl: {Camera@eda3668[id=10]} Resetting Capture Session
+12-23 06:38:27.102  3386  5681 D Camera2CameraImpl: {Camera@eda3668[id=10]} Releasing session in state OPENED
+12-23 06:38:27.102  3386  5681 D Camera2CameraControlImp: setActive: isActive = false
+12-23 06:38:27.105  3386  5681 D Camera2CameraImpl: {Camera@eda3668[id=10]} Closing camera.
+12-23 06:38:27.106  3386  5681 D Camera2CameraImpl: {Camera@eda3668[id=10]} Transitioning camera internal state: OPENED --> CLOSING
+12-23 06:38:27.112  3386  5681 D Camera2CameraImpl: {Camera@eda3668[id=10]} Resetting Capture Session
+12-23 06:38:27.112  3386  5681 D Camera2CameraImpl: {Camera@eda3668[id=10]} Skipping Capture Session state check due to current camera state: CLOSING and previous session status: false
+12-23 06:38:27.113  3386  5681 D Camera2CameraImpl: {Camera@eda3668[id=10]} Releasing session in state CLOSING
+12-23 06:38:27.161  3386  5681 D Camera2CameraImpl: {Camera@eda3668[id=10]} closing camera
+12-23 06:38:27.410   453   504 D cameraserver: FGS Logger Transaction failed
+12-23 06:38:27.410   453   504 D cameraserver: -129
+12-23 06:38:27.410  3386  3468 W vn.quettailieu: Long monitor contention with owner CameraX-core_camera_0 (5681) at void android.hardware.camera2.impl.CameraDeviceImpl.close()(CameraDeviceImpl.java:1457) waiters=0 in void android.hardware.camera2.impl.CameraDeviceImpl$CameraDeviceCallbacks.onCaptureStarted(android.hardware.camera2.impl.CaptureResultExtras, long) for 236ms
+12-23 06:38:27.464  3386  5681 D Camera2CameraImpl: {Camera@eda3668[id=10]} CameraDevice.onClosed()
+12-23 06:38:27.469  3386  5681 D Camera2CameraImpl: {Camera@eda3668[id=10]} Transitioning camera internal state: CLOSING --> INITIALIZED
+12-23 06:38:31.130  3313  3313 I AndroidRuntime: VM exiting with result code 0.
